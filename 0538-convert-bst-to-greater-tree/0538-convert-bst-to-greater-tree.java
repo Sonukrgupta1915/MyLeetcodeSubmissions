@@ -2,11 +2,9 @@ class Solution {
     public TreeNode convertBST(TreeNode root) {
         List<TreeNode> arr = new ArrayList<>();
         inorder(root,arr);
-        for(int i=0; i<arr.size(); i++){
-            int sum = 0;
-            for(int j=i; j<arr.size(); j++){
-                sum += arr.get(j).val;
-            }
+        int sum = 0;
+        for(int i=arr.size()-1; i>=0; i--){
+            sum += arr.get(i).val;
             arr.get(i).val = sum;
         }
         return root;
